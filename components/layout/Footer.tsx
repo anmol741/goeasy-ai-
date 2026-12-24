@@ -65,6 +65,12 @@ export default function Footer() {
         <div className="flex flex-col items-center gap-2 text-xs text-cream/50 sm:flex-row sm:gap-4">
           <span>© 2026 {siteConfig.name}. All rights reserved.</span>
           <div className="flex gap-4">
+            <Link
+              href="/banquet-hall-marketing-surrey"
+              className="hover:text-gold-400"
+            >
+              Banquet Halls
+            </Link>
             <Link href="/privacy-policy" className="hover:text-gold-400">
               Privacy Policy
             </Link>

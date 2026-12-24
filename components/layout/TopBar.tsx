@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Pricing", href: "/#pricing" },
   { label: "ROI Calculator", href: "/#roi-calculator" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Banquet Halls", href: "/banquet-hall-marketing-surrey" },
   { label: "Contact", href: "/contact" },
 ];
 
