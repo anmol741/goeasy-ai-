@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <title>Banquet hall set for an event, with a calendar showing Wednesday open</title>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#102a5c"/>
+      <stop offset="1" stop-color="#0a1c3f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#e0c069" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e0c069" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#wall)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+  <!-- floor -->
+  <path d="M0 520 L1200 520 L1200 800 L0 800 Z" fill="#060e1f"/>
+  <path d="M0 520 L1200 520" stroke="#c9a84c" stroke-opacity="0.4" stroke-width="3"/>
+  <!-- windows / arches -->
+  <g fill="none" stroke="#c9a84c" stroke-opacity="0.35" stroke-width="4">
+    <path d="M90 500 V250 a70 70 0 0 1 140 0 V500"/>
+    <path d="M330 500 V250 a70 70 0 0 1 140 0 V500"/>
+    <path d="M730 500 V250 a70 70 0 0 1 140 0 V500"/>
+    <path d="M970 500 V250 a70 70 0 0 1 140 0 V500"/>
+  </g>
+  <!-- chandeliers -->
+  <g stroke="#e0c069" stroke-width="3" fill="#e0c069">
+    <line x1="300" y1="0" x2="300" y2="90"/>
+    <path d="M250 90 h100 l-20 30 h-60 z" fill-opacity="0.8"/>
+    <circle cx="260" cy="130" r="6"/><circle cx="300" cy="135" r="6"/><circle cx="340" cy="130" r="6"/>
+    <line x1="900" y1="0" x2="900" y2="90"/>
+    <path d="M850 90 h100 l-20 30 h-60 z" fill-opacity="0.8"/>
+    <circle cx="860" cy="130" r="6"/><circle cx="900" cy="135" r="6"/><circle cx="940" cy="130" r="6"/>
+  </g>
+  <!-- round tables with chairs -->
+  <g>
+    <g transform="translate(220 640)">
+      <ellipse rx="120" ry="34" fill="#f7f4ec"/>
+      <rect x="-118" y="0" width="236" height="60" fill="#f7f4ec" fill-opacity="0.85"/>
+      <ellipse cy="60" rx="118" ry="30" fill="#d9d4c7"/>
+      <rect x="-160" y="-40" width="26" height="90" rx="8" fill="#c9a84c"/>
+      <rect x="134" y="-40" width="26" height="90" rx="8" fill="#c9a84c"/>
+      <circle cy="-18" r="14" fill="#c9a84c"/>
+    </g>
+    <g transform="translate(600 610)">
+      <ellipse rx="130" ry="36" fill="#f7f4ec"/>
+      <rect x="-128" y="0" width="256" height="62" fill="#f7f4ec" fill-opacity="0.85"/>
+      <ellipse cy="62" rx="128" ry="32" fill="#d9d4c7"/>
+      <rect x="-172" y="-42" width="26" height="92" rx="8" fill="#c9a84c"/>
+      <rect x="146" y="-42" width="26" height="92" rx="8" fill="#c9a84c"/>
+      <circle cy="-20" r="15" fill="#c9a84c"/>
+    </g>
+    <g transform="translate(980 640)">
+      <ellipse rx="120" ry="34" fill="#f7f4ec"/>
+      <rect x="-118" y="0" width="236" height="60" fill="#f7f4ec" fill-opacity="0.85"/>
+      <ellipse cy="60" rx="118" ry="30" fill="#d9d4c7"/>
+      <rect x="-160" y="-40" width="26" height="90" rx="8" fill="#c9a84c"/>
+      <rect x="134" y="-40" width="26" height="90" rx="8" fill="#c9a84c"/>
+      <circle cy="-18" r="14" fill="#c9a84c"/>
+    </g>
+  </g>
+  <!-- calendar card -->
+  <g transform="translate(470 190)">
+    <rect width="260" height="230" rx="18" fill="#060e1f" stroke="#c9a84c" stroke-width="4"/>
+    <rect width="260" height="56" rx="18" fill="#c9a84c"/>
+    <rect y="38" width="260" height="18" fill="#c9a84c"/>
+    <text x="130" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#060e1f">THIS WEEK</text>
+    <g font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">
+      <text x="40" y="100" fill="#f7f4ec" fill-opacity="0.6">MON</text>
+      <text x="130" y="100" fill="#060e1f">WED</text>
+      <text x="220" y="100" fill="#f7f4ec" fill-opacity="0.6">SAT</text>
+    </g>
+    <rect x="95" y="76" width="70" height="34" rx="8" fill="#e0c069" fill-opacity="0.95"/>
+    <text x="130" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#060e1f">WED</text>
+    <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+      <text x="40" y="150" fill="#f7f4ec" fill-opacity="0.7">Open</text>
+      <text x="130" y="150" fill="#e0c069" font-weight="700">Open</text>
+      <text x="220" y="150" fill="#f7f4ec" fill-opacity="0.7">Booked</text>
+    </g>
+    <text x="130" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#f7f4ec">Fill the open days</text>
+  </g>
+</svg>
