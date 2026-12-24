@@ -30,7 +30,15 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": ["Organization", "LocalBusiness"],
+  "@id": `${siteConfig.url}/#organization`,
   name: siteConfig.name,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: siteConfig.address.street,
+    addressLocality: siteConfig.address.city,
+    addressRegion: siteConfig.address.region,
+    addressCountry: siteConfig.address.country,
+  },
   url: siteConfig.url,
   // +12362013810 -> +1-236-201-3810
   telephone: siteConfig.phone.e164.replace(

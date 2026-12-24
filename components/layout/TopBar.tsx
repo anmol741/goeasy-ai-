@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Pricing", href: "/#pricing" },
   { label: "ROI Calculator", href: "/#roi-calculator" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Restaurants & Banquet Halls", href: "/hospitality" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -44,7 +45,7 @@ export default function TopBar() {
           GoEasyAI
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {navLinks.map((link) => (
             <Link
               key={link.href}

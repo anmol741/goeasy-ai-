@@ -17,6 +17,10 @@ type LeadPayload = {
   service_interest: string;
   monthly_leads: string;
   message: string;
+  // Hospitality form only; left out of the payload when empty so the general
+  // contact form sends exactly what it always did.
+  business_name?: string;
+  main_problem?: string;
   // Sent as the string "true" so the CRM text field stores it.
   consent: "true";
 };
@@ -56,6 +60,10 @@ export async function POST(request: NextRequest) {
     message: field(body, "message", 5000),
     consent: "true",
   };
+  const businessName = field(body, "business_name", 200);
+  const mainProblem = field(body, "main_problem", 200);
+  if (businessName) lead.business_name = businessName;
+  if (mainProblem) lead.main_problem = mainProblem;
 
   const fieldErrors: Partial<Record<keyof LeadPayload, string>> = {};
   if (!lead.name) fieldErrors.name = "Please enter your name.";

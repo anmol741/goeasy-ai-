@@ -11,7 +11,7 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-navy-950 pt-14 pb-24 sm:pb-14">
+    <footer className="border-t border-white/10 bg-navy-950 pt-14 pb-40 sm:pb-14">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 text-center sm:px-6">
         <span className="font-display text-2xl font-semibold text-gold-500">
           GoEasyAI
@@ -64,7 +64,10 @@ export default function Footer() {
 
         <div className="flex flex-col items-center gap-2 text-xs text-cream/50 sm:flex-row sm:gap-4">
           <span>© 2026 {siteConfig.name}. All rights reserved.</span>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+            <Link href="/hospitality" className="hover:text-gold-400">
+              Restaurants &amp; Banquet Halls
+            </Link>
             <Link href="/privacy-policy" className="hover:text-gold-400">
               Privacy Policy
             </Link>
