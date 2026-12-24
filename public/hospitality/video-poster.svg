@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="GoEasyAI video: press play to watch">
+  <rect width="1280" height="720" fill="#0a1c3f"/>
+  <rect x="0" y="0" width="1280" height="720" fill="none" stroke="#c9a84c" stroke-opacity="0.25" stroke-width="8"/>
+  <circle cx="640" cy="330" r="72" fill="#c9a84c"/>
+  <path d="M618 292 L618 368 L680 330 Z" fill="#060e1f"/>
+  <text x="640" y="480" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#f7f4ec">GoEasyAI</text>
+  <text x="640" y="530" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#f7f4ec" fill-opacity="0.7">Press play to watch</text>
+</svg>

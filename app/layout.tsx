@@ -30,7 +30,15 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": ["Organization", "LocalBusiness"],
+  "@id": `${siteConfig.url}/#organization`,
   name: siteConfig.name,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: siteConfig.address.street,
+    addressLocality: siteConfig.address.city,
+    addressRegion: siteConfig.address.region,
+    addressCountry: siteConfig.address.country,
+  },
   url: siteConfig.url,
   // +12362013810 -> +1-236-201-3810
   telephone: siteConfig.phone.e164.replace(
@@ -58,20 +66,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <FloatingWhatsApp />
         <PixelEvents />
-        <Script id="meta-pixel" strategy="afterInteractive">
-          {`
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '1323114817549202');
-            fbq('track', 'PageView');
-          `}
-        </Script>
+        {/* Meta Pixel, split in two for speed:
+            1. This tiny inline stub defines fbq right away and queues every
+               call (PageView, Contact, Lead, Schedule, BookingClick...).
+            2. Meta's 100 KB fbevents.js loads only after the page has
+               finished loading (lazyOnload) and then sends the queue. */}
+        <script
+          id="meta-pixel-stub"
+          dangerouslySetInnerHTML={{
+            __html: `!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);fbq('init','1323114817549202');fbq('track','PageView');`,
+          }}
+        />
+        <Script
+          id="meta-pixel"
+          src="https://connect.facebook.net/en_US/fbevents.js"
+          strategy="lazyOnload"
+        />
         <noscript>
           <img
             height="1"

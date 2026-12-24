@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
+import { isPhoneCountry, isValidE164, type PhoneCountry } from "@/lib/phone";
 
 const UPSTREAM_TIMEOUT_MS = 10_000;
-const E164_NANP = /^\+1[2-9]\d{2}[2-9]\d{6}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FRIENDLY_ERROR =
   "Sorry, we couldn't send your message right now. Please try again in a moment, or email or call us directly.";
@@ -12,10 +12,15 @@ type LeadPayload = {
   name: string;
   email: string;
   phone: string;
+  phone_country: PhoneCountry;
   business_type: string;
   service_interest: string;
   monthly_leads: string;
   message: string;
+  // Hospitality form only; left out of the payload when empty so the general
+  // contact form sends exactly what it always did.
+  business_name?: string;
+  main_problem?: string;
   // Sent as the string "true" so the CRM text field stores it.
   consent: "true";
 };
@@ -43,16 +48,22 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
+  const phoneCountry = field(body, "phone_country", 2);
   const lead: LeadPayload = {
     name: field(body, "name", 200),
     email: field(body, "email", 320),
     phone: field(body, "phone", 50),
+    phone_country: isPhoneCountry(phoneCountry) ? phoneCountry : "CA",
     business_type: field(body, "business_type", 100),
     service_interest: field(body, "service_interest", 100),
     monthly_leads: field(body, "monthly_leads", 50),
     message: field(body, "message", 5000),
     consent: "true",
   };
+  const businessName = field(body, "business_name", 200);
+  const mainProblem = field(body, "main_problem", 200);
+  if (businessName) lead.business_name = businessName;
+  if (mainProblem) lead.main_problem = mainProblem;
 
   const fieldErrors: Partial<Record<keyof LeadPayload, string>> = {};
   if (!lead.name) fieldErrors.name = "Please enter your name.";
@@ -60,7 +71,10 @@ export async function POST(request: NextRequest) {
   else if (!EMAIL_PATTERN.test(lead.email))
     fieldErrors.email = "Please enter a valid email address.";
   if (!lead.phone) fieldErrors.phone = "Please enter your phone number.";
-  else if (!E164_NANP.test(lead.phone))
+  else if (
+    !isPhoneCountry(phoneCountry) ||
+    !isValidE164(lead.phone, lead.phone_country)
+  )
     fieldErrors.phone = "Please enter a valid 10-digit phone number.";
   if (!lead.business_type)
     fieldErrors.business_type = "Please choose your business type.";

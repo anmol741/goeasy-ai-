@@ -70,6 +70,14 @@ body {
   }
 }
 
+/* Hospitality pages: their mobile sticky bar already has WhatsApp, so hide
+   the site-wide floating button on mobile there (sm breakpoint = 40rem). */
+@media (width < 40rem) {
+  body:has(.hosp-sticky-bar) .floating-whatsapp {
+    display: none;
+  }
+}
+
 /* Anchor targets clear the fixed header. */
 section[id] {
   scroll-margin-top: 5rem;

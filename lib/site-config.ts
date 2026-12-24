@@ -6,6 +6,12 @@ export const siteConfig = {
   legalName: "GoEasyAI (a BCG Services Group company)",
   url: "https://goeasyai.ca",
   location: "Surrey, British Columbia, Canada",
+  address: {
+    street: "18267 64 Avenue",
+    city: "Surrey",
+    region: "BC",
+    country: "CA",
+  },
   email: "info@goeasyai.ca",
   // Answered by Maya, our AI voice agent.
   phone: {
@@ -38,6 +44,20 @@ export const bookingLinkProps = {
   href: BOOKING_PATH,
 } as const;
 
+// Short phone-call booking (Cal.com page, opens in a new tab).
+export const phoneCallBookingLinkProps = {
+  href: "https://cal.com/goeasyai/phonecall",
+  target: "_blank",
+  rel: "noopener noreferrer",
+} as const;
+
+// Live demo of the restaurant system, shown on restaurant pages.
+export const restaurantDemoLinkProps = {
+  href: "https://os-system-c980.netlify.app/demo",
+  target: "_blank",
+  rel: "noopener noreferrer",
+} as const;
+
 // Meta Pixel helper. Safe to call anywhere; no-ops on the server or when the
 // pixel hasn't loaded (e.g. blocked by an ad blocker).
 declare global {
@@ -50,6 +70,14 @@ export function trackPixel(event: string, params?: Record<string, string>) {
   if (typeof window !== "undefined" && window.fbq) {
     if (params) window.fbq("track", event, params);
     else window.fbq("track", event);
+  }
+}
+
+/** Custom (non-standard) Meta Pixel event. Never pass personal data. */
+export function trackPixelCustom(event: string, params?: Record<string, string>) {
+  if (typeof window !== "undefined" && window.fbq) {
+    if (params) window.fbq("trackCustom", event, params);
+    else window.fbq("trackCustom", event);
   }
 }
 
