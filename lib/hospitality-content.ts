@@ -423,3 +423,32 @@ export const weekdaySteps: Point[] = [
     body: "Each enquiry gets follow-up by WhatsApp, text or email, and can book a hall visit straight into your calendar.",
   },
 ];
+
+// --- Restaurant ordering system (pilot) ---------------------------------------
+// Shown on the restaurant marketing and direct ordering pages. Describe only
+// these four features. Do NOT claim online card payment or automatic review
+// requests.
+
+export const orderingSystem = {
+  heading: "Restaurant ordering system (pilot)",
+  intro:
+    "We are piloting a simple ordering system for restaurants. It is new, and we are improving it together with the restaurants that use it. Try the demo, or ask us whether it fits your restaurant.",
+  items: [
+    {
+      title: "Order from the table",
+      body: "Guests scan the QR code on their table and order on their own phone.",
+    },
+    {
+      title: "Orders on the kitchen screen",
+      body: "Each new order appears on a screen in the kitchen, so staff see it right away.",
+    },
+    {
+      title: "Pickup and your own delivery",
+      body: "Customers can order for pickup, or for delivery by your restaurant's own driver.",
+    },
+    {
+      title: "English and Punjabi",
+      body: "Guests can use the ordering screens in English or Punjabi.",
+    },
+  ],
+};

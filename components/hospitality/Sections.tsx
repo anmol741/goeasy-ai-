@@ -1,10 +1,24 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Headset, MessageCircle, Phone, Workflow } from "lucide-react";
+import {
+  ArrowRight,
+  Bike,
+  Bot,
+  ChefHat,
+  CirclePlay,
+  Headset,
+  Languages,
+  MessageCircle,
+  Phone,
+  QrCode,
+  Workflow,
+} from "lucide-react";
+import { restaurantDemoLinkProps } from "@/lib/site-config";
 import CtaButtons from "@/components/hospitality/CtaButtons";
 import LeadForm from "@/components/LeadForm";
 import {
   aiHelp,
   howItWorks,
+  orderingSystem,
   hubPage,
   HOSPITALITY_BUSINESS_TYPE,
   problemOptions,
@@ -159,6 +173,52 @@ export function AiHelpSection() {
             );
           })}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+const orderingIcons = [QrCode, ChefHat, Bike, Languages];
+
+/** Restaurant ordering system (pilot) with the demo button. */
+export function OrderingSystemSection({ dark = false }: { dark?: boolean }) {
+  return (
+    <section
+      id="ordering-system"
+      aria-labelledby="ordering-system-heading"
+      className={`${dark ? "bg-navy-950" : "bg-navy-900"} py-20`}
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeading id="ordering-system-heading" intro={orderingSystem.intro}>
+          Restaurant ordering system{" "}
+          <span className="text-gold-500">(pilot)</span>
+        </SectionHeading>
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {orderingSystem.items.map((item, i) => {
+            const Icon = orderingIcons[i % orderingIcons.length];
+            return (
+              <li
+                key={item.title}
+                className={`rounded-xl border border-white/10 ${dark ? "bg-navy-900" : "bg-navy-950"} p-6`}
+              >
+                <Icon size={22} aria-hidden="true" className="text-gold-500" />
+                <h3 className="mt-4 font-semibold text-cream">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-cream/75">
+                  {item.body}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-10 flex justify-center">
+          <a
+            {...restaurantDemoLinkProps}
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-8 py-3.5 text-sm font-semibold text-navy-950 transition-transform hover:scale-105 hover:bg-gold-400"
+          >
+            <CirclePlay size={18} aria-hidden="true" />
+            Try the Ordering System Demo
+          </a>
+        </div>
       </div>
     </section>
   );

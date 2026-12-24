@@ -8,6 +8,7 @@ import {
   CtaBand,
   Hero,
   LeadSection,
+  OrderingSystemSection,
   PointsSection,
   VideoSlot,
 } from "@/components/hospitality/Sections";
@@ -57,6 +58,7 @@ export default function DirectOrderingPage() {
           }
           points={directOrderingSteps}
         />
+        <OrderingSystemSection dark />
         <VideoSlot video={directOrderingVideo} />
         <HospitalityCalculator copy={restaurantCalculator} />
         <AiHelpSection />

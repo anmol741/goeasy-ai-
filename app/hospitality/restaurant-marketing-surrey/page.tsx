@@ -9,6 +9,7 @@ import {
   Hero,
   HowItWorks,
   LeadSection,
+  OrderingSystemSection,
   PointsSection,
 } from "@/components/hospitality/Sections";
 import {
@@ -45,6 +46,7 @@ export default function RestaurantMarketingPage() {
           }
           points={restaurantPoints}
         />
+        <OrderingSystemSection />
         <AiHelpSection />
         <HowItWorks />
         <HospitalityCalculator copy={restaurantCalculator} />
