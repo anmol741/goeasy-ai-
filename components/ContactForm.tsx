@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import {
@@ -14,26 +14,33 @@ import {
   trackPixel,
   whatsappLinkProps,
 } from "@/lib/site-config";
+import {
+  detectPhoneCountry,
+  isPhoneCountry,
+  parsePhone,
+  phoneCountries,
+  toE164,
+  type PhoneCountry,
+} from "@/lib/phone";
 
 
 const WEBHOOK_URL = "/api/lead-webhook";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_ERROR = "Please enter a valid 10-digit phone number.";
 // Sentinel error: rendered as "Something went wrong" with call/WhatsApp links.
 const SEND_FAILED = "send-failed";
 const inputClass =
   "w-full min-w-0 rounded-lg border border-white/10 bg-navy-900 px-4 py-2.5 text-sm text-cream outline-none focus:border-gold-500";
 const labelClass = "text-sm font-medium text-cream/80";
 
-/**
- * Normalizes a North American number to E.164 (+16045551234), or returns null
- * if it isn't a valid 10-digit NANP number.
- */
-function toE164(raw: string): string | null {
-  let digits = raw.replace(/\D/g, "");
-  if (digits.length === 10) digits = `1${digits}`;
-  // Area code and exchange can't start with 0 or 1.
-  return /^1[2-9]\d{2}[2-9]\d{6}$/.test(digits) ? `+${digits}` : null;
+/** Normalizes the phone input; returns the E.164 number or the error to show. */
+function checkPhone(raw: string, selected: PhoneCountry) {
+  const { country, national } = parsePhone(raw, selected);
+  const e164 = toE164(national, country);
+  return {
+    country,
+    e164,
+    error: raw.trim() && !e164 ? phoneCountries[country].error : null,
+  };
 }
 
 type ContactFormProps = {
@@ -41,6 +48,8 @@ type ContactFormProps = {
   initialMessage?: string;
   className?: string;
 };
+
+const noopSubscribe = () => () => {};
 
 function RequiredMark() {
   return <span className="text-gold-500">*</span>;
@@ -53,6 +62,15 @@ export default function ContactForm({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  // Until the visitor picks one, default from the browser timezone (Canada on
+  // the server, so hydration matches).
+  const [chosenCountry, setPhoneCountry] = useState<PhoneCountry | null>(null);
+  const detectedCountry = useSyncExternalStore(
+    noopSubscribe,
+    detectPhoneCountry,
+    () => "CA" as const
+  );
+  const phoneCountry = chosenCountry ?? detectedCountry;
   const [businessType, setBusinessType] = useState("");
   const [serviceInterest, setServiceInterest] = useState("");
   const [monthlyLeads, setMonthlyLeads] = useState("");
@@ -65,6 +83,18 @@ export default function ContactForm({
   >("idle");
   const [error, setError] = useState<string | null>(null);
   const [phoneError, setPhoneError] = useState<string | null>(null);
+
+  function handlePhoneChange(value: string) {
+    // A typed/pasted +91… or +1… number picks the country and drops the prefix.
+    const parsed = parsePhone(value, phoneCountry);
+    if (parsed.prefixed) {
+      setPhoneCountry(parsed.country);
+      setPhone(parsed.national);
+    } else {
+      setPhone(value);
+    }
+    if (phoneError) setPhoneError(null);
+  }
 
   function resetForm() {
     setName("");
@@ -87,8 +117,8 @@ export default function ContactForm({
     e.preventDefault();
     setError(null);
 
-    const e164 = toE164(phone);
-    setPhoneError(phone.trim() && !e164 ? PHONE_ERROR : null);
+    const { country, e164, error: phoneErr } = checkPhone(phone, phoneCountry);
+    setPhoneError(phoneErr);
 
     if (!name.trim() || !email.trim() || !phone.trim()) {
       return fail("Please fill in your name, email, and phone number.");
@@ -119,6 +149,7 @@ export default function ContactForm({
           name: name.trim(),
           email: email.trim(),
           phone: e164,
+          phone_country: country,
           business_type: businessType,
           service_interest: serviceInterest,
           monthly_leads: monthlyLeads,
@@ -194,26 +225,41 @@ export default function ContactForm({
           <label htmlFor="phone" className={labelClass}>
             Phone <RequiredMark />
           </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder="(604) 555-1234"
-            required
-            value={phone}
-            onChange={(e) => {
-              setPhone(e.target.value);
-              if (phoneError) setPhoneError(null);
-            }}
-            onBlur={() =>
-              setPhoneError(phone.trim() && !toE164(phone) ? PHONE_ERROR : null)
-            }
-            aria-invalid={phoneError ? true : undefined}
-            aria-describedby={phoneError ? "phone-error" : undefined}
-            className={`${inputClass} ${phoneError ? "border-amber-500" : ""}`}
-          />
+          <div className="flex gap-2">
+            <select
+              aria-label="Country code"
+              name="phone_country"
+              value={phoneCountry}
+              onChange={(e) => {
+                if (isPhoneCountry(e.target.value)) {
+                  setPhoneCountry(e.target.value);
+                  setPhoneError(null);
+                }
+              }}
+              className="w-auto shrink-0 rounded-lg border border-white/10 bg-navy-900 px-2 py-2.5 text-sm text-cream outline-none focus:border-gold-500"
+            >
+              {(Object.keys(phoneCountries) as PhoneCountry[]).map((code) => (
+                <option key={code} value={code}>
+                  {phoneCountries[code].label}
+                </option>
+              ))}
+            </select>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              placeholder={phoneCountries[phoneCountry].placeholder}
+              required
+              value={phone}
+              onChange={(e) => handlePhoneChange(e.target.value)}
+              onBlur={() => setPhoneError(checkPhone(phone, phoneCountry).error)}
+              aria-invalid={phoneError ? true : undefined}
+              aria-describedby={phoneError ? "phone-error" : undefined}
+              className={`${inputClass} ${phoneError ? "border-amber-500" : ""}`}
+            />
+          </div>
           {phoneError && (
             <p id="phone-error" role="alert" className="text-xs text-amber-500">
               {phoneError}
