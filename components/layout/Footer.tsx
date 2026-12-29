@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import {
   activeSocialLinks,
@@ -16,6 +16,11 @@ export default function Footer() {
         <span className="font-display text-2xl font-semibold text-gold-500">
           GoEasyAI
         </span>
+
+        <address className="-mt-4 flex items-center gap-2 text-sm text-cream/70 not-italic">
+          <MapPin size={16} aria-hidden="true" />
+          {siteConfig.address}
+        </address>
 
         <div className="flex flex-col items-center gap-3 text-sm text-cream/70 sm:flex-row sm:gap-8">
           <a
@@ -65,6 +70,12 @@ export default function Footer() {
         <div className="flex flex-col items-center gap-2 text-xs text-cream/50 sm:flex-row sm:gap-4">
           <span>© 2026 {siteConfig.name}. All rights reserved.</span>
           <div className="flex gap-4">
+            <Link
+              href="/banquet-hall-marketing-surrey"
+              className="hover:text-gold-400"
+            >
+              Banquet Halls
+            </Link>
             <Link href="/privacy-policy" className="hover:text-gold-400">
               Privacy Policy
             </Link>

@@ -25,6 +25,42 @@ function field(body: Record<string, unknown>, key: string, maxLength = 500) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
+async function send(
+  label: string,
+  url: string,
+  payload: string,
+  secret?: string
+) {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (secret) {
+    const signature = crypto
+      .createHmac("sha256", secret)
+      .update(payload)
+      .digest("hex");
+    headers["X-Webhook-Signature"] = `sha256=${signature}`;
+  }
+
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers,
+      body: payload,
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+    if (res.ok) return true;
+    const detail = await res.text().catch(() => "");
+    console.error(
+      `[lead-webhook] ${label} responded with ${res.status}:`,
+      detail.slice(0, 1000)
+    );
+  } catch (err) {
+    console.error(`[lead-webhook] Failed to reach ${label}:`, err);
+  }
+  return false;
+}
+
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>;
   try {
@@ -76,45 +112,40 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const webhookUrl = process.env.CRM_WEBHOOK_URL;
-  if (!webhookUrl) {
-    console.error("[lead-webhook] CRM_WEBHOOK_URL is not configured.");
-    return NextResponse.json({ error: FRIENDLY_ERROR }, { status: 502 });
+  // NEW_CRM_WEBHOOK_URL = BCG Smart CRM, CRM_WEBHOOK_URL = old CRM.
+  const oldUrl = process.env.CRM_WEBHOOK_URL;
+  const newUrl = process.env.NEW_CRM_WEBHOOK_URL;
+  const sends: Promise<boolean>[] = [];
+
+  if (newUrl) {
+    // Also put the dropdown answers in the message, so they are still visible
+    // if the CRM does not map those field names.
+    const message = [
+      lead.message,
+      `Business type: ${lead.business_type}`,
+      `Needs: ${lead.service_interest}`,
+      lead.monthly_leads && `Monthly leads/calls: ${lead.monthly_leads}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    sends.push(
+      send("new CRM", newUrl, JSON.stringify({ ...lead, message }))
+    );
   }
 
-  const payload = JSON.stringify(lead);
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-  };
-
-  // Optional: sign the payload when a shared secret is configured.
-  const secret = process.env.CRM_WEBHOOK_SECRET;
-  if (secret) {
-    const signature = crypto
-      .createHmac("sha256", secret)
-      .update(payload)
-      .digest("hex");
-    headers["X-Webhook-Signature"] = `sha256=${signature}`;
+  if (oldUrl) {
+    // Unchanged from before: same body, signed when a secret is set.
+    sends.push(
+      send("old CRM", oldUrl, JSON.stringify(lead), process.env.CRM_WEBHOOK_SECRET)
+    );
   }
 
-  try {
-    const upstream = await fetch(webhookUrl, {
-      method: "POST",
-      headers,
-      body: payload,
-      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-    });
+  if (sends.length === 0) {
+    console.error("[lead-webhook] No CRM webhook URL is configured.");
+  }
 
-    if (!upstream.ok) {
-      const detail = await upstream.text().catch(() => "");
-      console.error(
-        `[lead-webhook] CRM webhook responded with ${upstream.status}:`,
-        detail.slice(0, 1000)
-      );
-      return NextResponse.json({ error: FRIENDLY_ERROR }, { status: 502 });
-    }
-  } catch (err) {
-    console.error("[lead-webhook] Failed to reach CRM webhook:", err);
+  // One successful delivery is enough; failures are logged above.
+  if (!(await Promise.all(sends)).some(Boolean)) {
     return NextResponse.json({ error: FRIENDLY_ERROR }, { status: 502 });
   }
 

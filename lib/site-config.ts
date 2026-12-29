@@ -7,6 +7,8 @@ export const siteConfig = {
   url: "https://goeasyai.ca",
   location: "Surrey, British Columbia, Canada",
   email: "info@goeasyai.ca",
+  // Mailing address shown in the footer (needed for CASL-compliant messages).
+  address: "18267 64 Avenue, Surrey, BC",
   // Answered by Maya, our AI voice agent.
   phone: {
     display: "+1 (236) 201-3810",
