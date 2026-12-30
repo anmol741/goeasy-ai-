@@ -27,7 +27,7 @@ export default function LegalPage({
   return (
     <>
       <TopBar />
-      <main className="flex flex-1 flex-col bg-navy-900 pt-28 pb-24">
+      <main className="flex flex-1 flex-col bg-navy-900 pt-36 pb-24">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <header className="border-b border-white/10 pb-8">
             <h1 className="font-display text-3xl font-semibold text-cream sm:text-5xl">

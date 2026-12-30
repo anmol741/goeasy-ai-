@@ -14,6 +14,13 @@
   --color-gold-600: #a8863a;
 
   --color-cream: #f7f4ec;
+
+  /* Light sections: text and accents that keep WCAG AA contrast on cream.
+     ink 8.6:1, gold-700 5.8:1. Never put gold-500 text on cream (2.1:1). */
+  --color-ink: #3a4660;
+  --color-gold-700: #7a5a12;
+  /* WhatsApp green dark enough for white text (5.1:1). */
+  --color-whatsapp: #1e7e45;
 }
 
 @theme inline {
@@ -30,8 +37,11 @@
   --color-gold-600: var(--color-gold-600);
 
   --color-cream: var(--color-cream);
+  --color-ink: var(--color-ink);
+  --color-gold-700: var(--color-gold-700);
+  --color-whatsapp: var(--color-whatsapp);
 
-  --font-display: var(--font-playfair);
+  --font-display: var(--font-jakarta);
   --font-sans: var(--font-inter);
 }
 
@@ -70,9 +80,20 @@ body {
   }
 }
 
-/* Anchor targets clear the fixed header. */
+/* Anchor targets clear the fixed header (top line + main row). */
 section[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 7rem;
+}
+
+/* FAQ built on <details>: no JavaScript needed. */
+.faq-item summary {
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
 }
 
 /* Long-form legal pages (privacy policy, terms of service) */

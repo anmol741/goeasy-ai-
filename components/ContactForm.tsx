@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import {
   businessTypes,
@@ -73,7 +72,7 @@ export default function ContactForm({
     setBusinessType("");
     setServiceInterest("");
     setMonthlyLeads("");
-    setMessage("");
+    setMessage(initialMessage);
     setConsent(false);
     setWebsite("");
   }
@@ -149,13 +148,10 @@ export default function ContactForm({
   }
 
   return (
-    <motion.form
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+    <form
       onSubmit={handleSubmit}
       noValidate
+      data-wa-avoid
       className={`relative flex flex-col gap-5 rounded-xl border border-white/10 bg-navy-950 p-6 sm:p-8 ${className}`}
     >
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -356,13 +352,12 @@ export default function ContactForm({
         >
           <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-gold-500" />
           <p>
-            Thanks! Maya from GoEasyAI will call you in about a minute. Prefer
-            to pick a time?{" "}
+            Thank you. We will contact you soon.{" "}
             <a
               {...bookingLinkProps}
               className="font-semibold text-gold-500 hover:text-gold-400"
             >
-              Book a 30-min strategy call →
+              Or book a 30-minute call →
             </a>
           </p>
         </div>
@@ -375,6 +370,6 @@ export default function ContactForm({
       >
         {status === "submitting" ? "Sending..." : "Send Message"}
       </button>
-    </motion.form>
+    </form>
   );
 }

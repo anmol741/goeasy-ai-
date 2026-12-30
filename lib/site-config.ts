@@ -20,6 +20,9 @@ export const siteConfig = {
   },
 } as const;
 
+// Schema.org @id for the business, so page schema (Service, FAQ) can point at it.
+export const ORGANIZATION_ID = `${siteConfig.url}/#organization`;
+
 export const emailHref = `mailto:${siteConfig.email}`;
 export const phoneHref = `tel:${siteConfig.phone.e164}`;
 // Use with whatsappLinkProps so every WhatsApp link opens in a new tab.

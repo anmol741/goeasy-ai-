@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import Script from "next/script";
-import { activeSocialLinks, siteConfig } from "@/lib/site-config";
+import {
+  ORGANIZATION_ID,
+  activeSocialLinks,
+  siteConfig,
+} from "@/lib/site-config";
 import PixelEvents from "@/components/PixelEvents";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+// Headings
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
 });
 
@@ -22,6 +27,11 @@ export const metadata: Metadata = {
     "GoEasyAI | AI CRM, Ads, Voice Agents & Websites for Canadian Businesses",
   description:
     "AI voice agents, chatbots, CRM, WhatsApp automation, Facebook ads and websites — capture every lead and book more appointments. Built for Canadian businesses.",
+  openGraph: {
+    siteName: siteConfig.name,
+    locale: "en_CA",
+    type: "website",
+  },
   other: {
     "facebook-domain-verification": "x2e9hrat48shg5fzaiusj02oxvm111",
   },
@@ -30,6 +40,7 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": ["Organization", "LocalBusiness"],
+  "@id": ORGANIZATION_ID,
   name: siteConfig.name,
   url: siteConfig.url,
   // +12362013810 -> +1-236-201-3810
@@ -46,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${inter.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-navy-900 text-cream">
         <script
@@ -58,20 +69,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <FloatingWhatsApp />
         <PixelEvents />
-        <Script id="meta-pixel" strategy="afterInteractive">
-          {`
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '1323114817549202');
-            fbq('track', 'PageView');
-          `}
-        </Script>
+        {/* Meta Pixel, split in two for speed (same pattern as the
+            hospitality-section branch):
+            1. This tiny inline stub defines fbq right away and queues every
+               call (PageView, Contact, Lead, Schedule).
+            2. Meta's ~100 KB fbevents.js loads only after the page has
+               finished loading (lazyOnload) and then sends the queue. */}
+        <script
+          id="meta-pixel-stub"
+          dangerouslySetInnerHTML={{
+            __html: `!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);fbq('init','1323114817549202');fbq('track','PageView');`,
+          }}
+        />
+        <Script
+          id="meta-pixel"
+          src="https://connect.facebook.net/en_US/fbevents.js"
+          strategy="lazyOnload"
+        />
         <noscript>
           <img
             height="1"

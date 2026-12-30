@@ -1,91 +1,3 @@
-import {
-  AlertTriangle,
-  Clock,
-  Database,
-  Headset,
-  Lock,
-  Megaphone,
-  MessageCircle,
-  MonitorSmartphone,
-  Phone,
-  ShieldCheck,
-  Workflow,
-  type LucideIcon,
-} from "lucide-react";
-
-// --- Problem section -------------------------------------------------
-
-export type ProblemCard = {
-  icon: LucideIcon;
-  title: string;
-  body: string;
-};
-
-export const problemCards: ProblemCard[] = [
-  {
-    icon: AlertTriangle,
-    title: "The Speed to Lead Crisis",
-    body: "Faster response times are widely linked to higher conversion — yet many leads never receive a same-day response.",
-  },
-  {
-    icon: Clock,
-    title: "After-Hours Lead Loss",
-    body: "A large share of business inquiries happen outside business hours. Few companies have 24/7 AI agents to capture them — GoEasyAI works while you sleep.",
-  },
-  {
-    icon: AlertTriangle,
-    title: "Manual Follow-Up Failures",
-    body: "Faster response times are widely linked to higher conversion, and leads can go cold within hours. Manual follow-up systems struggle to keep up.",
-  },
-];
-
-// --- Systems section ---------------------------------------------------
-
-export type SystemCard = {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-};
-
-export const systems: SystemCard[] = [
-  {
-    icon: Phone,
-    title: "Virtual Receptionist",
-    description:
-      "Never miss another call. Our AI receptionist handles inquiries, qualifies leads, and schedules appointments 24/7 with natural conversation.",
-  },
-  {
-    icon: Headset,
-    title: "24/7 Voice Agents",
-    description:
-      "Never lose another call after hours. Our AI voice agents field calls, qualify prospects, and capture appointments so leads never go cold.",
-  },
-  {
-    icon: MessageCircle,
-    title: "Intelligent Chatbots",
-    description:
-      "Website visitors get instant answers about products, pricing, and services. Capture contact info and handle scheduling around the clock.",
-  },
-  {
-    icon: Workflow,
-    title: "Process Automation",
-    description:
-      "Complete workflow automation from lead capture through onboarding. Reduce repetitive tasks and stop leads from falling through the cracks.",
-  },
-  {
-    icon: Megaphone,
-    title: "Facebook & Instagram Ads",
-    description:
-      "We run your Meta ads and send every lead straight into your CRM.",
-  },
-  {
-    icon: MonitorSmartphone,
-    title: "Website Development",
-    description:
-      "Fast, mobile-first websites connected to your CRM and booking calendar.",
-  },
-];
-
 // --- Pricing section -----------------------------------------------------
 
 export type PlanSlug = "starter" | "growth" | "scale" | "leadgen";
@@ -211,74 +123,6 @@ export const results: ResultCard[] = [
   },
 ];
 
-// --- FAQ section -----------------------------------------------------
-
-export type FaqItem = {
-  question: string;
-  answer: string;
-};
-
-export const faqs: FaqItem[] = [
-  {
-    question: "How quickly can the AI systems be implemented?",
-    answer:
-      "Most implementations go live within 1-2 weeks of your strategy session, depending on how many systems you're deploying and how much workflow mapping is needed.",
-  },
-  {
-    question: "Will the AI sound robotic to my clients?",
-    answer:
-      "No. Our voice agents and chatbots use natural, conversational language tuned to your business, and every flow includes a smooth handoff to a human when a conversation needs one.",
-  },
-  {
-    question: "How do you ensure data security and compliance?",
-    answer:
-      "Client data is encrypted in transit and at rest, access is tightly scoped, and our systems are built with Canadian privacy laws (PIPEDA / BC PIPA) in mind.",
-  },
-  {
-    question: "What if the AI can't handle a complex question?",
-    answer:
-      "Every system is configured with clear escalation rules — when a conversation goes beyond what the AI should handle, it's routed straight to your team with full context.",
-  },
-  {
-    question: "How do you measure ROI and success?",
-    answer:
-      "We track response time, lead qualification rate, booked appointments, and closed revenue against your pre-automation baseline, so the ROI is measurable, not anecdotal.",
-  },
-];
-
-// --- Security section -----------------------------------------------------
-
-export type SecurityBadge = {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-};
-
-export const securityBadges: SecurityBadge[] = [
-  {
-    icon: Lock,
-    title: "Encrypted Data",
-    description: "Encrypted data in transit and at rest.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Canadian Privacy Focus",
-    description:
-      "Built with Canadian privacy laws in mind (PIPEDA / BC PIPA).",
-  },
-  {
-    icon: Clock,
-    title: "Always-On AI Agents",
-    description:
-      "Your AI agents answer calls and messages around the clock, including evenings and weekends.",
-  },
-  {
-    icon: Database,
-    title: "Data Privacy",
-    description: "Your data is never sold.",
-  },
-];
-
 // --- Contact / business types -----------------------------------------------------
 
 export const businessTypes = [
@@ -288,6 +132,8 @@ export const businessTypes = [
   "Healthcare/Clinic",
   "Restaurant/Hospitality",
   "Retail",
+  "Mortgage",
+  "Banquet Hall",
   "Other",
 ] as const;
 
@@ -297,6 +143,7 @@ export const serviceInterests = [
   "AI Voice Agent",
   "AI Chatbot",
   "Website Development",
+  "Restaurant OS",
   "Full System (All)",
 ] as const;
 
@@ -307,3 +154,27 @@ export const monthlyLeadOptions = [
   "500+",
   "Not sure",
 ] as const;
+
+// --- Contact page starting messages ------------------------------------
+
+/**
+ * Starting message for the contact form, from /contact?topic=... links.
+ * Only these fixed texts are used; any other topic is ignored.
+ */
+export const contactTopics = {
+  professional: "Professional services enquiry",
+  business: "Business systems enquiry",
+  crm: "I would like to know about the CRM.",
+  "ai-agents": "I would like to know about AI agents.",
+  website: "I would like to know about a website.",
+  "seo-google": "I would like to know about SEO and my Google profile.",
+  ads: "I would like to know about Facebook and Instagram ads.",
+} as const;
+
+export type ContactTopic = keyof typeof contactTopics;
+
+export function topicMessage(topic: string | undefined) {
+  return topic && Object.hasOwn(contactTopics, topic)
+    ? contactTopics[topic as ContactTopic]
+    : "";
+}

@@ -4,7 +4,7 @@ import TopBar from "@/components/layout/TopBar";
 import Footer from "@/components/layout/Footer";
 import ContactForm from "@/components/ContactForm";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { planInterestMessage } from "@/lib/site-data";
+import { planInterestMessage, topicMessage } from "@/lib/site-data";
 import {
   bookingLinkProps,
   emailHref,
@@ -25,10 +25,13 @@ export default async function ContactPage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const { plan } = await searchParams;
-  const initialMessage = planInterestMessage(
-    typeof plan === "string" ? plan.toLowerCase() : undefined
-  );
+  const { plan, topic } = await searchParams;
+  // ?topic= (home page cards and service links) wins over ?plan= (pricing).
+  const initialMessage =
+    topicMessage(typeof topic === "string" ? topic.toLowerCase() : undefined) ||
+    planInterestMessage(
+      typeof plan === "string" ? plan.toLowerCase() : undefined
+    );
 
   return (
     <>
