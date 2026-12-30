@@ -200,7 +200,7 @@ export function HomeHowItWorks() {
 export function HomeWhyUs() {
   return (
     <Section tone="dark" id="why-goeasyai">
-      <SectionHeading tone="dark" eyebrow="Why GoEasyAI" title="Why people choose us" />
+      <SectionHeading tone="dark" title="Why GoEasyAI" />
       <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
         {reasons.map(({ icon: Icon, title, body }) => (
           <li key={title} className={cardClass("dark")}>
